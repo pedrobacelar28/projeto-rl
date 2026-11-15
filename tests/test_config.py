@@ -156,6 +156,15 @@ def test_low_data_experiments_only_change_the_share_of_episodes(tmp_path):
         ]
         for key in ("methods", "seeds", "reference_representation"):
             assert experiment[key] == final[key], key
+        # The wide ones are wide.json at the same share.
+        wide = load_experiment(f"configs/experiments/wide-{name}.json")
+        assert wide["train_episode_fraction"] == fraction
+        assert {
+            key: wide[key] for key in ("datasets", "methods", "representations", "reference_representation", "seeds")
+        } == {
+            key: load_experiment("configs/experiments/wide.json")[key]
+            for key in ("datasets", "methods", "representations", "reference_representation", "seeds")
+        }
     bad = tmp_path / "bad.json"
     for fraction in (0, 1, 1.5, "0.1"):
         bad.write_text(

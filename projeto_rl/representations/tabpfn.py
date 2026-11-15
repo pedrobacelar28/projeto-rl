@@ -14,7 +14,7 @@ from projeto_rl.representations import register_representation
 from projeto_rl.representations.base import Representation
 from projeto_rl.utils.torch_utils import get_torch_device
 
-TRANSFORM_CHUNK = 16384  # rows embedded at once by transform; bounds memory only
+TRANSFORM_CHUNK = 2048  # rows embedded at once by transform; bounds GPU memory only (about 2.5 GiB on Grid2Op)
 
 
 @register_representation

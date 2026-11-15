@@ -118,7 +118,9 @@ scores are comparable with the full-data ones.
 `low-data-01.json`, `low-data-05.json`, and `low-data-10.json` are the final
 experiment at 1%, 5%, and 10% for `standardize`, `tjepa`, `tabpfn`, and
 `tdjepa`, on EpiCare, Industrial Benchmark, SalesPromotion, and SimBank (the
-two wide environments are not in them). They ask whether a representation learned from all the logged
+two wide environments are not in them). `wide-low-data-01.json`,
+`wide-low-data-05.json`, and `wide-low-data-10.json` are `wide.json` (CityLearn and
+Grid2Op, every representation) at the same shares. They ask whether a representation learned from all the logged
 transitions helps a method that has few of them. The share is part of the
 run identity; an experiment without the key resolves the same run configs,
 and so the same run directories, as before the key existed.

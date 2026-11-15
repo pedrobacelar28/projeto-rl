@@ -99,7 +99,9 @@ tail -f artifacts/run-all.log
 `configs/experiments/dev.json` is the same experiment on small datasets with
 one seed (it is the smoke test). `configs/experiments/wide.json` is the
 `final` protocol on the two wide environments only (144 runs), and
-`configs/experiments/wide-dev.json` its smoke test.
+`configs/experiments/wide-dev.json` its smoke test. `low-data-01/05/10.json`
+and `wide-low-data-01/05/10.json` train the methods on 1%, 5%, and 10% of the
+episodes (see `docs/experiments.md`).
 
 Results land in `artifacts/reports/summary/<timestamp>/`: `summary.md` (the
 tables), `runs.csv`, `by_method.csv`, `comparison.csv`, `summary.json`, and

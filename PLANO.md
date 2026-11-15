@@ -902,3 +902,35 @@ nohup projeto-rl run-all configs/experiments/wide.json --gpus 1 --jobs 8 > artif
 
 Se alguma run falhar por falta de memória na GPU, rodar o mesmo comando de
 novo: as runs completas são reaproveitadas.
+
+### Resultado do `wide.json` (13/11/2026)
+
+120 de 144 runs completas (todas menos `tabpfn`, que falhou por falta da
+licença do TabPFN-3.5). A primeira tentativa perdeu 10 runs de `tjepa`/`tdjepa`
+do Grid2Op por falta de memória na GPU (8 jobs numa GPU); o retry com 3 jobs
+completou todas. Resumo em `artifacts/reports/summary/20261113T160030Z/`.
+
+## 8. Bateria low-data nos ambientes largos (13/11/2026)
+
+Depois do merge do controle low-data (`train_episode_fraction`, PR #3), faltavam
+os dois ambientes largos em 1%, 5% e 10%, e o `tabpfn` neles com 100%.
+
+- `configs/experiments/wide-low-data-{01,05,10}.json`: o `wide.json` (as 6
+  representações, como o Pedro pediu) com a fração; 144 runs cada. O
+  `low-data-*.json` dos quatro ambientes antigos tem só 4 representações
+  (sem `raw` e `spr`).
+- As frações batem com as dos outros ambientes: com 1%, CityLearn fica com 10
+  episódios de treino (1.680 transições) e 1 de validação, Grid2Op com 20 (1.923)
+  e 2; os antigos ficam entre 494 e 2.500 transições, e o Industrial Benchmark
+  também tem 1 episódio de validação.
+- TabPFN-3.5: token salvo em `~/.cache/tabpfn/auth_token` (fora do repositório,
+  lido pelo pacote), pesos em `~/.cache/tabpfn/`. Smoke com 200 passos: os dois
+  ambientes condicionam o 3.5 (saída 1024, sem fallback), inclusive as 41
+  classes do Grid2Op.
+- `TRANSFORM_CHUNK` do `tabpfn` de 16.384 para 2.048 (aprovado pelo Pedro): uma
+  run do Grid2Op ocupava ≈ 18 GB de GPU e agora ≈ 6,5 GB; embeddings diferem no
+  máximo 0,0004 em z-score. O mais pesado agora é o `tjepa` no Grid2Op (≈ 14 GB
+  de pico).
+
+Total: 24 runs (`tabpfn` do `wide.json`) + 3 × 144 = 456 runs, ≈ 1.200 s cada →
+≈ 150 runs·hora. Com 3 jobs na GPU 0: ≈ 2 dias.

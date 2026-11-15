@@ -1,0 +1,29 @@
+{
+  "description": "Low-data control on the two wide environments: wide.json with the methods trained on 1% of the train episodes (and selected on the same share of the validation episodes). Each representation is still fitted on the whole train split.",
+  "datasets": [
+    "citylearn/time-of-use/final",
+    "grid2op/rule/final"
+  ],
+  "methods": [
+    "bc",
+    "dqn",
+    "iql",
+    "cql"
+  ],
+  "representations": [
+    "raw",
+    "standardize",
+    "spr",
+    "tjepa",
+    "tabpfn",
+    "tdjepa"
+  ],
+  "reference_representation": "standardize",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "train_episode_fraction": 0.01,
+  "progress_interval_seconds": 30
+}

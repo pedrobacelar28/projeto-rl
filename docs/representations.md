@@ -123,7 +123,9 @@ pretrained classifier with the logged action as the label, and keeps the
 conditioned model. The representation of an observation is the vector the
 classification head reads for that observation as a query row
 (`get_embeddings` of the `tabpfn` package), z-scored per dimension with
-train statistics.
+train statistics. Rows are embedded 2,048 at a time: with 16,384 a Grid2Op
+run held about 18 GB of GPU memory; the two sizes give embeddings within
+0.0004 of each other in z-score units (measured on 20,000 Grid2Op rows).
 
 Choices made here, also listed in the class docstring: the logged action is
 the target (rewards and next observations are not used); the context is a
